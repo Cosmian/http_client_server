@@ -33,6 +33,14 @@ jobs:
       - name: Build cosmian_logger for wasm32-unknown-unknown
         run: cargo build --target wasm32-unknown-unknown -p cosmian_logger
 
+  release-tests:
+    name: Release scripts tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run release script tests
+        run: python3 -m unittest discover -s tests -p release_test.py
+
   cargo-lint:
     uses: Cosmian/reusable_workflows/.github/workflows/cargo-lint.yml@develop
   cargo-fmt:

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Moves the workspace from OLD_VERSION to NEW_VERSION and writes the CHANGELOG.md
+# entry with git-cliff (cliff.toml). Nothing changes when both versions are equal:
+# develop already carries the release version and its changelog entry.
+set -euo pipefail
+
+if [[ "${OLD_VERSION}" != "${NEW_VERSION}" ]]; then
+  python3 .github/scripts/release/version.py prepare
+  cargo update --workspace --quiet
+  cargo install --locked --no-default-features --bin git-cliff \
+    --version 2.14.2 git-cliff --root "${RUNNER_TEMP}/release-tools"
+  "${RUNNER_TEMP}/release-tools/bin/git-cliff" --workdir "$(pwd)" --config cliff.toml \
+    --unreleased --prepend CHANGELOG.md --tag "${NEW_VERSION}"
+fi
