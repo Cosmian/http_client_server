@@ -121,8 +121,9 @@ impl HttpClient {
     /// # Errors
     /// Will return an error if the client cannot be instantiated
     pub fn instantiate(http_conf: &HttpClientConfig) -> Result<Self, HttpClientError> {
-        // Validate client authentication configuration: either PKCS#12 (with password)
-        // or PEM (cert + key), but not both or partially provided
+        // Validate client authentication configuration: either PKCS#12 (with
+        // password) or PEM (cert + key), but not both or partially
+        // provided
         let pem_cert_set = http_conf.ssl_client_pem_cert_path.is_some();
         let pem_key_set = http_conf.ssl_client_pem_key_path.is_some();
         let pkcs12_set = http_conf.ssl_client_pkcs12_path.is_some();
@@ -150,10 +151,10 @@ impl HttpClient {
         }
 
         // Ensure the server URL does not end with a slash
-        let server_url = http_conf.server_url.strip_suffix('/').map_or_else(
-            || http_conf.server_url.clone(),
-            std::string::ToString::to_string,
-        );
+        let server_url = http_conf
+            .server_url
+            .strip_suffix('/')
+            .map_or_else(|| http_conf.server_url.clone(), str::to_owned);
         info!("Using server URL: {}", server_url);
 
         let mut headers = HeaderMap::new();
@@ -167,8 +168,8 @@ impl HttpClient {
             headers.insert("DatabaseSecret", HeaderValue::from_str(&database_secret)?);
         }
 
-        // Build a TLS client builder with native-tls backend compatible with TLS 1.3
-        // and 1.2
+        // Build a TLS client builder with native-tls backend compatible with
+        // TLS 1.3 and 1.2
         let mut builder = build_tls_client(http_conf)?;
 
         // Apply proxy settings if configured

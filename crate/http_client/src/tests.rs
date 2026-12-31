@@ -37,8 +37,8 @@ mod pkcs12_tests {
 
         let result = HttpClient::instantiate(&config);
 
-        // The file might not exist in the test environment, so we just check that
-        // instantiation doesn't panic
+        // The file might not exist in the test environment, so we just check
+        // that instantiation doesn't panic
         if let Err(e) = result {
             // This is expected if the file doesn't exist or is invalid
             eprintln!("Expected error: {e}");
@@ -85,9 +85,9 @@ mod pkcs12_tests {
         };
 
         let result = HttpClient::instantiate(&config);
-        // Client instantiation succeeds by falling back to defaults (see tls.rs line
-        // 83-85) The error from parse_cipher_suites is logged and handled
-        // gracefully
+        // Client instantiation succeeds by falling back to defaults (see tls.rs
+        // line 83-85) The error from parse_cipher_suites is logged and
+        // handled gracefully
         assert!(
             result.is_ok(),
             "Expected OK with fallback to defaults but got error: {:?}",
@@ -99,9 +99,9 @@ mod pkcs12_tests {
     #[allow(clippy::unwrap_used)]
     fn test_http_client_with_mixed_cipher_suites() {
         // Test with a mix of valid and invalid cipher suites
-        // parse_cipher_suites() returns an error when it encounters "INVALID_SUITE",
-        // triggering the fallback to defaults in build_tls_client() (see tls.rs line
-        // 83-85)
+        // parse_cipher_suites() returns an error when it encounters
+        // "INVALID_SUITE", triggering the fallback to defaults in
+        // build_tls_client() (see tls.rs line 83-85)
         let config = HttpClientConfig {
             cipher_suites: Some(
                 "TLS_AES_256_GCM_SHA384:INVALID_SUITE:TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
@@ -112,7 +112,8 @@ mod pkcs12_tests {
 
         let result = HttpClient::instantiate(&config);
         // Client instantiation succeeds by falling back to defaults
-        // The parsing error is logged but doesn't fail the overall instantiation
+        // The parsing error is logged but doesn't fail the overall
+        // instantiation
         assert!(
             result.is_ok(),
             "Expected OK with fallback to defaults but got error: {:?}",
@@ -212,7 +213,8 @@ mod tls_version_tests {
 
     #[test]
     fn test_client_with_mixed_tls_cipher_suites() {
-        // Test HTTP client instantiation with both TLS 1.2 and 1.3 cipher suites
+        // Test HTTP client instantiation with both TLS 1.2 and 1.3 cipher
+        // suites
         let config = HttpClientConfig {
             cipher_suites: Some(
                 "TLS_AES_256_GCM_SHA384:TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384:\
@@ -248,8 +250,8 @@ mod tls_version_tests {
 
     #[test]
     fn test_client_with_chacha_cipher_suites() {
-        // Test HTTP client instantiation with ChaCha20 cipher suites (both TLS 1.2 and
-        // 1.3)
+        // Test HTTP client instantiation with ChaCha20 cipher suites (both TLS
+        // 1.2 and 1.3)
         let config = HttpClientConfig {
             cipher_suites: Some(
                 "TLS_CHACHA20_POLY1305_SHA256:TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
@@ -306,7 +308,8 @@ mod tls_version_tests {
 
     #[test]
     fn test_client_tls_version_handling_with_accept_invalid_certs() {
-        // Test that TLS version handling works correctly with accept_invalid_certs
+        // Test that TLS version handling works correctly with
+        // accept_invalid_certs
         let config = HttpClientConfig {
             accept_invalid_certs: true,
             cipher_suites: Some("TLS_AES_256_GCM_SHA384".to_owned()),
@@ -322,7 +325,8 @@ mod tls_version_tests {
 
     #[test]
     fn test_client_comprehensive_cipher_suite_list() {
-        // Test with a comprehensive list of cipher suites from both TLS versions
+        // Test with a comprehensive list of cipher suites from both TLS
+        // versions
         let config = HttpClientConfig {
             cipher_suites: Some(
                 "TLS_AES_256_GCM_SHA384:TLS_AES_128_GCM_SHA256:TLS_CHACHA20_POLY1305_SHA256:\
@@ -372,16 +376,16 @@ mod tls_version_tests {
             "Mixed TLS version cipher suites with colon should work"
         );
 
-        // Test that comma separation no longer works (should only find first cipher
-        // suite)
+        // Test that comma separation no longer works (should only find first
+        // cipher suite)
         let config = HttpClientConfig {
             cipher_suites: Some("TLS_AES_256_GCM_SHA384:TLS_AES_128_GCM_SHA256".to_owned()),
             ..Default::default()
         };
         let result = HttpClient::instantiate(&config);
-        // This should still work because it treats the whole string as one cipher suite
-        // name and will warn about unknown cipher suite for the
-        // comma-containing part
+        // This should still work because it treats the whole string as one
+        // cipher suite name and will warn about unknown cipher suite
+        // for the comma-containing part
         assert!(
             result.is_ok(),
             "Comma-separated should not be parsed as multiple suites"

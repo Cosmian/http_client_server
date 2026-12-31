@@ -3,3 +3,5 @@
 /env
 .DS_Store
 test_logs/
+__pycache__/
+*.pyc

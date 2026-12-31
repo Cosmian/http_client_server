@@ -176,8 +176,8 @@ pub trait ConfigUtils: Default {
                 })?
             }
         } else {
-            // Configuration file doesn't exist, create it with default values and serialize
-            // it
+            // Configuration file doesn't exist, create it with default values
+            // and serialize it
             if let Some(parent) = conf_path_buf.parent() {
                 fs::create_dir_all(parent).with_context(|| {
                     format!("Unable to create directory for configuration file {parent:?}")

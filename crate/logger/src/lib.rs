@@ -153,7 +153,8 @@ impl tracing::field::Visit for FieldsBefore {
         if field.name() == "message" {
             self.message = Some(value.to_owned());
         } else {
-            // Non-message strings are printed with quotes via the &str Debug impl.
+            // Non-message strings are printed with quotes via the &str Debug
+            // impl.
             self.record_debug(field, &value);
         }
     }
@@ -237,8 +238,8 @@ pub fn tracing_init(config: &TracingConfig) -> LoggingGuards {
     #[cfg(not(target_arch = "wasm32"))]
     {
         // --- rolling file layer ---
-        // tracing-appender uses platform-specific file rotation support and does
-        // not compile on wasm32.
+        // tracing-appender uses platform-specific file rotation support and
+        // does not compile on wasm32.
         let file_layer = config.log_to_file.as_ref().map(|(dir, name)| {
             if !dir.exists() {
                 if let Err(e) = std::fs::create_dir_all(dir) {
@@ -318,8 +319,8 @@ pub fn tracing_init(config: &TracingConfig) -> LoggingGuards {
         let ts = ts.with(syslog_layer);
 
         if let Err(e) = ts.try_init() {
-            // Best-effort cleanup: avoid leaving background exporters running when
-            // subscriber init fails.
+            // Best-effort cleanup: avoid leaving background exporters running
+            // when subscriber init fails.
             if let Some(tp) = guards._tracer_provider.take() {
                 let _ = tp.shutdown();
             }

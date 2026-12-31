@@ -1,0 +1,43 @@
+---
+name: Release (Git-flow)
+
+# Prepares release/X.Y.Z from develop (workspace version, Cargo.lock and the CHANGELOG.md
+# entry written by git-cliff), validates it with ci.yml, merges it into main, tags it X.Y.Z
+# (no prefix), merges it back into develop and deletes the branch. The tag then runs ci.yml,
+# which publishes the crates on crates.io and creates the GitHub release.
+# PAT_TOKEN (Cosmian organization secret) must trigger workflows and be allowed to update
+# the protected main and develop branches.
+# If validation fails, push a fix to release/X.Y.Z, then rerun with the same inputs: the
+# existing release branch is resumed and steps already done are skipped.
+# Set old-version equal to version when develop already carries the release version and
+# its changelog entry.
+on:
+  workflow_dispatch:
+    inputs:
+      old-version:
+        description: Current workspace version
+        required: true
+        type: string
+      version:
+        description: Release version (X.Y.Z)
+        required: true
+        type: string
+
+jobs:
+  release:
+    permissions:
+      contents: read
+      actions: read
+    # Pinned to the merge commit of Cosmian/reusable_workflows#65 on develop.
+    uses: Cosmian/reusable_workflows/.github/workflows/release.yml@2b366440fdc7363575b958ad9367763787926a17 # develop
+    with:
+      old-version: ${{ inputs.old-version }}
+      version: ${{ inputs.version }}
+      already-prepared: ${{ inputs.old-version == inputs.version }}
+      validation-workflow: ci.yml
+      allowed-paths: |
+        Cargo.toml
+        Cargo.lock
+        CHANGELOG.md
+    secrets:
+      token: ${{ secrets.PAT_TOKEN }}
