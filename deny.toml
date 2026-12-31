@@ -74,6 +74,8 @@ feature-depth = 1
 ignore = [
   { id = "RUSTSEC-2026-0258", reason = "h2 0.3 (actix-http's HTTP/2) has no patched release; h2 0.4 is updated" },
   { id = "RUSTSEC-2026-0441", reason = "pin-utils unmaintained, no safe upgrade; transitive via futures-util" },
+  { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained, no safe upgrade; transitive via oauth2 5.0 (no stable oauth2 release without chrono)" },
+  { id = "RUSTSEC-2026-0594", reason = "cookie 0.16 private-cookie nonce reuse only in processes that fork then add private cookies; actix-web 4 (latest 4.x still requires cookie 0.16, via the session feature) runs in one process and never forks" },
 
   # { id = "RUSTSEC-0000-0000", reason = "you can specify a reason the advisory is ignored" },
   # "a-crate-that-is-yanked@0.1.1", # you can also ignore yanked crate versions if you wish

@@ -26,9 +26,10 @@ macro_rules! __fn_name {
                 Some(pos) => &name[..pos],
                 None => return name,
             };
-            // Strip trailing anonymous segments: `{{closure}}`, `{{async_fn_body}}`,
-            // etc.  These appear when the macro is called from inside an async fn
-            // body, which the compiler desugars to a closure/state-machine type.
+            // Strip trailing anonymous segments: `{{closure}}`,
+            // `{{async_fn_body}}`, etc.  These appear when the
+            // macro is called from inside an async fn body, which
+            // the compiler desugars to a closure/state-machine type.
             while s.ends_with("}}") {
                 s = match s.rfind("::") {
                     Some(pos) => &s[..pos],

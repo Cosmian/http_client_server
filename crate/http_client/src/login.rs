@@ -150,14 +150,14 @@ impl LoginState {
     /// * The token exchange request fails.
     /// * The token exchange response cannot be parsed.
     pub async fn finalize(&self) -> HttpClientResult<String> {
-        // recover the authorization code, state and other parameters from the redirect
-        // URL
+        // recover the authorization code, state and other parameters from the
+        // redirect URL
         let auth_parameters = Self::receive_authorization_parameters()?;
 
-        // Once the user has been redirected to the redirect URL, you'll have access to
-        // the authorization code. For security reasons, your code should verify
-        // that the `state` parameter returned by the server matches
-        // `csrf_state`.
+        // Once the user has been redirected to the redirect URL, you'll have
+        // access to the authorization code. For security reasons, your
+        // code should verify that the `state` parameter returned by the
+        // server matches `csrf_state`.
         let received_state = auth_parameters.get("state").ok_or_else(|| {
             HttpClientError::Default("state not received on authentication".to_owned())
         })?;
@@ -174,17 +174,17 @@ impl LoginState {
 
         // Now you can trade it for an access token.
 
-        // TODO: unfortunately, the following does not work because Google return the
-        // JWT token in the `id_token` field, not the access_token field
-        // let token_result = login_state
+        // TODO: unfortunately, the following does not work because Google
+        // return the JWT token in the `id_token` field, not the
+        // access_token field let token_result = login_state
         //     .client
-        //     .exchange_code(AuthorizationCode::new(authorization_code.to_string()))
-        //     // Set the PKCE code verifier.
+        //     .exchange_code(AuthorizationCode::new(authorization_code.
+        // to_string()))     // Set the PKCE code verifier.
         //     .set_pkce_verifier(login_state.pkce_verifier)
         //     .request_async(async_http_client)
         //     .await
-        //     .map_err(|e| HttpClientError::Default(format!("token exchange failed:
-        // {:?}", e)))?;
+        //     .map_err(|e| HttpClientError::Default(format!("token exchange
+        // failed: {:?}", e)))?;
 
         let token_result = request_token(
             &self.login_config,
